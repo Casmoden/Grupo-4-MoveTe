@@ -4,10 +4,6 @@
     Voluntariado
 @endsection
 
-@section('bodyClass')
-    volunteer-page
-@endsection
-
 @section('moreCss')
     <link rel="stylesheet" href="{{ asset('css/volunteer.css') }}">
 @endsection
@@ -31,7 +27,7 @@
                 </article>
                 <article class="help-card">
                     <h3>2. Receber quem chega</h3>
-                    <p>DAR as boas-vindas e acolher novos praticantes.</p>
+                    <p>Dar as boas-vindas e acolher novos praticantes.</p>
                 </article>
                 <article class="help-card">
                     <h3>3. Apoiar o grupo</h3>

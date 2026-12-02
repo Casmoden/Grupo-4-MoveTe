@@ -13,7 +13,7 @@
     @yield('moreCss')
 
 </head>
-<body id="top" class="@yield('bodyClass')">
+<body>
     @include('layout.partials.header')
 
     <main>

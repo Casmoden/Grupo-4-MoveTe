@@ -47,7 +47,14 @@
 
             <div class="d-flex flex-column flex-sm-row justify-content-between py-4 border-top">
                 <p class="mb-0">© 2026 MoveTe. Todos os direitos reservados.</p>
-                <a href="#top" class="text-light text-decoration-none">Voltar ao topo!</a>
+                <ul class="list-unstyled d-flex social-icons mb-0">
+                    <li class="ms-3">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    </li>
+                    <li class="ms-3">
+                        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    </li>
+                </ul>
             </div>
         </div>
     </footer>
