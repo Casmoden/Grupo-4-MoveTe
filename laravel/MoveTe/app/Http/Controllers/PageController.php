@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Controller;
+use App\Models\Event;
 use Illuminate\Http\Request;
 
 class PageController extends Controller
@@ -43,6 +45,7 @@ class PageController extends Controller
     }
 
     public function events(){
-        return view("events");
+        $events = Event::select('id', 'title')->orderBy('title')->get();
+        return view("events", compact('events'));
     }
 }
