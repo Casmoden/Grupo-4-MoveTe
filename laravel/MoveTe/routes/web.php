@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\PageController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'index'])->name('index');
@@ -20,6 +21,8 @@ Route::get('/regulationsSafety', [PageController::class, 'regulationsSafety'])->
 Route::get('/walkerCode', [PageController::class, 'walkerCode'])->name('walkerCode');
 
 Route::get('/cookies', [PageController::class, 'cookies'])->name('cookies');
+
+Route::get('/events', [PageController::class, 'events'])->name('events');
 
 Auth::routes();
 

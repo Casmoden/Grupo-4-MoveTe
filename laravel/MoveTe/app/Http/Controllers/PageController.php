@@ -37,8 +37,12 @@ class PageController extends Controller
     public function cookies(){
         return view("cookies");
     }
-    
+
     public function accessibilityPolicy(){
         return view("accessibilityPolicy");
+    }
+
+    public function events(){
+        return view("events");
     }
 }
