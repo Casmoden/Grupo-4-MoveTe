@@ -41,4 +41,8 @@ class PageController extends Controller
     public function accessibilityPolicy(){
         return view("accessibilityPolicy");
     }
+
+    public function volunteer(){
+        return view("volunteer");
+    }
 }
