@@ -13,11 +13,6 @@ body {
     border-radius: 10px;
 }
 
-.registrar-evento h2{
-    text-align: center;
-
-}
-
 .registrar-evento label {
     display: block;
     color: #fff;
@@ -41,26 +36,4 @@ body {
     cursor: pointer;
 }
 
-.eventos-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.evento-card {
-    padding: 10px;
-    color: #fff;
-    background-color: var(--primary);
-    border-radius: 6px;
-}
-
-.evento-card h2 {
-    margin-bottom: 12px;
-    text-align: center;
-    font-size: 1.2rem;
-}
-
-.evento-card p {
-    margin-bottom: 8px;
-}
 

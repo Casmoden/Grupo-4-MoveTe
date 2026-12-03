@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Models\Event;
 use Illuminate\Http\Request;
 
 class PageController extends Controller
@@ -44,8 +43,8 @@ class PageController extends Controller
         return view("accessibilityPolicy");
     }
 
-    public function events(){
-        $events = Event::select('id', 'title')->orderBy('title')->get();
-        return view("events", compact('events'));
+    public function events(EventController $eventController){
+        $events = $eventController->index();
+        return view("events", compact("events"));
     }
 }
