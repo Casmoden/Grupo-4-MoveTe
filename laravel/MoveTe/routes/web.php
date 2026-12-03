@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -22,7 +23,7 @@ Route::get('/walkerCode', [PageController::class, 'walkerCode'])->name('walkerCo
 
 Route::get('/cookies', [PageController::class, 'cookies'])->name('cookies');
 
-Route::get('/events', [PageController::class, 'events'])->name('events');
+Route::get('/events', [EventController::class, 'index'])->name('events.index');
 
 Auth::routes();
 

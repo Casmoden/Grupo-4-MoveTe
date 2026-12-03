@@ -43,8 +43,7 @@ class PageController extends Controller
         return view("accessibilityPolicy");
     }
 
-    public function events(EventController $eventController){
-        $events = $eventController->index();
-        return view("events", compact("events"));
+    public function events(){
+        return view("events");
     }
 }

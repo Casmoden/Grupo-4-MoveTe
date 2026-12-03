@@ -12,12 +12,12 @@
     <section class="container py-3">
         <h1 class="text-center mb-3">Eventos</h1>
         @guest
-            <p>Para te inscreveres num evento, inicia sessão ou cria uma conta.</p>
+            <p class="text-center">Para te inscreveres num evento, inicia sessão ou cria uma conta.</p>
             <form action="{{ route('login') }}" method="GET">
-                <button type="submit">Fazer login</button>
+                <button type="submit" class="login d-block mx-auto px-3 py-1">Fazer login</button>
             </form>
             <form action="{{ route('register') }}" method="GET">
-                <button type="submit">Registar</button>
+                <button type="submit" class="registrar d-block mx-auto px-3 py-1">Registar</button>
             </form>
         @else
             <form class="registrar-evento mx-auto p-3">
