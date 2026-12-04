@@ -28,7 +28,19 @@ class VolunteerController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:150'],
+            'email' => ['required', 'email', 'max:150'],
+            'phone' => ['required', 'string', 'max:30'],
+            'role_preference' => ['required', 'string', 'max:100'],
+            'availability' => ['required', 'string', 'max:2000'],
+        ]);
+
+        Volunteer::create($validated);
+
+        return redirect()
+            ->route('volunteer')
+            ->with('success', 'Inscrição enviada com sucesso. Obrigado por ajudar a MoveTe!');
     }
 
     /**
