@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 
 #[Fillable(['user_id', 'description', 'image'])]
-class Sponsor extends Model
+class Partner extends Model
 {
     use HasFactory, SoftDeletes;
 
