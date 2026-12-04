@@ -4,12 +4,9 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\SponsorController;
-use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\ParticipationController;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\ChallengeController;
-use App\Http\Controllers\PageController;
-use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\VolunteerController;
 use Illuminate\Support\Facades\Route;
 
