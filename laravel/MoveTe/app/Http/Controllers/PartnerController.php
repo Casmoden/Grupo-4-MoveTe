@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Controller;
 use App\Models\Partner;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
 
 class PartnerController extends Controller
 {
@@ -12,7 +15,8 @@ class PartnerController extends Controller
      */
     public function index()
     {
-        //
+        $partners = Partner::all();
+        return view('partner', compact('partners'));
     }
 
     /**
@@ -28,7 +32,17 @@ class PartnerController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'email' => 'required|email',
+            'description' => 'required|string|max:255'
+        ]);
+        Partner::create([
+            'email' => $request->email,
+            'user_id' => Auth::id(),
+            'description' => $request->description
+        ]);
+
+        return back()->with('success', 'Pedido enviado com sucesso!');
     }
 
     /**
