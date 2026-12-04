@@ -20,10 +20,6 @@
                 <button type="submit" class="registrar d-block mx-auto px-3 py-1">Registar</button>
             </form>
         @else
-            @if (session('status'))
-                <p role="status">{{ session('status') }}</p>
-            @endif
-
             <form action="{{ route('participations.store') }}" method="POST" class="registrar-evento mx-auto p-3">
                 @csrf
                 <h2 class="text-center mb-2">Inscreve-te num evento</h2>
@@ -44,6 +40,10 @@
                 <button type="submit" class="registrar-evento d-block mx-auto px-3 py-1">
                     Inscrever-te
                 </button>
+
+                @if (session('status'))
+                    <p role="status">{{ session('status') }}</p>
+                @endif
             </form>
         @endguest
     </section>

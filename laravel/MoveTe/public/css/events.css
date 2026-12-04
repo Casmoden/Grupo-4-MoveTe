@@ -36,7 +36,7 @@ body {
     cursor: pointer;
 }
 
-.login{
+.login {
     width: 188px;
     height: 32px;
     margin-bottom: 10px;
@@ -46,7 +46,7 @@ body {
     cursor: pointer;
 }
 
-.registrar{
+.registrar {
     width: 188px;
     height: 32px;
     color: black;
@@ -79,4 +79,34 @@ body {
 
 .evento-caixa p {
     margin-bottom: 8px;
+}
+
+@media (max-width: 992px) {
+    .eventos {
+        padding-left: 25px;
+        padding-right: 25px;
+        gap: 15px;
+    }
+
+    .evento-caixa {
+        flex: 1 1 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .eventos {
+        padding-left: 15px;
+        padding-right: 15px;
+        gap: 12px;
+    }
+
+    .evento-caixa {
+        flex: 1 1 100%;
+        padding: 15px;
+    }
+
+    .evento-caixa h2 {
+        font-size: 16px;
+        margin-bottom: 8px;
+    }
 }
