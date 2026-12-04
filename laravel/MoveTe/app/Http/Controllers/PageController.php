@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Controller;
 use App\Models\Challenge;
 use Illuminate\Http\Request;
 
@@ -43,6 +44,10 @@ class PageController extends Controller
         return view("accessibilityPolicy");
     }
 
+    public function events(){
+        return view("events");
+    }  
+    
     public function challenge(){
         $challenge = Challenge::all();
         return view('challenge', compact('challenge'));

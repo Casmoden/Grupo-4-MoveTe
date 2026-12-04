@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\EventController;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\ParticipationController;
+use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\ChallengeController;
 use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Auth;
@@ -23,6 +27,11 @@ Route::get('/regulationsSafety', [PageController::class, 'regulationsSafety'])->
 Route::get('/walkerCode', [PageController::class, 'walkerCode'])->name('walkerCode');
 
 Route::get('/cookies', [PageController::class, 'cookies'])->name('cookies');
+
+Route::get('/events', [EventController::class, 'index'])->name('events.index');
+Route::post('/participations', [ParticipationController::class, 'store'])
+    ->middleware('auth')
+    ->name('participations.store');
 
 Route::get('/challenge', [ChallengeController::class, 'index'])->name('challenge.index');
 
