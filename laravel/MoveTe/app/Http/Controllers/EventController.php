@@ -12,7 +12,12 @@ class EventController extends Controller
      */
     public function index()
     {
-        //
+        $events = Event::query()
+            ->whereDate('date', '>=', now()->toDateString())
+            ->orderBy('date')
+            ->get();
+
+        return view('events', compact('events'));
     }
 
     /**

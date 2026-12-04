@@ -14,7 +14,7 @@
                         </div>
                     @endif
 
-                    {{ __('You are logged in!') }}
+                    {{ __('Iniciaste sessão com sucesso!') }}
                 </div>
             </div>
         </div>

@@ -8,11 +8,12 @@ use Illuminate\Http\Request;
 class ChallengeController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Display a list
      */
     public function index()
     {
-        //
+        $challenge = Challenge::all();
+        return view('challenge', compact('challenge'));
     }
 
     /**
