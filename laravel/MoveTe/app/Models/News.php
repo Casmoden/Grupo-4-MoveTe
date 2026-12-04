@@ -18,8 +18,18 @@ class News extends Model
         return $this->belongsTo(User::class);
     }
 
-        public function getPathToImageAttribute()
+    public function getPathToImageAttribute()
     {
-        return asset('storage/news_images/' . $this->image);
+        $image = ltrim($this->image, '/');
+
+        if (str_starts_with($image, 'img/')) {
+            return asset($image);
+        }
+
+        if (str_starts_with($image, 'news/')) {
+            return asset('img/' . $image);
+        }
+
+        return asset('storage/news_images/' . $image);
     }
 }

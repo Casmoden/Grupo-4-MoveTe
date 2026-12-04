@@ -25,7 +25,7 @@
                 <article class="news-feature" aria-label="Notícia mais recente">
                     <div class="feature-image">
                         <img
-                            src="{{ $featuredNews->image ? $featuredNews->path_to_image : asset('img/news/news.avif') }}"
+                            src="{{ $featuredNews->image ? $featuredNews->path_to_image : asset('img/news/default.jpg') }}"
                             alt="{{ $featuredNews->title }}"
                         >
                     </div>
