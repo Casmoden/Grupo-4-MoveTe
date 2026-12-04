@@ -52,6 +52,8 @@
                                         nós</a></li>
                                 <li><a class="dropdown-item" href="{{ route('contacts') }}"
                                         class="nav-link p-0">Contactos</a></li>
+                                <li><a class="dropdown-item" href="{{ route('news') }}"
+                                        class="nav-link p-0">Notícias</a></li>
                             </ul>
                         </li>
                     </ul>

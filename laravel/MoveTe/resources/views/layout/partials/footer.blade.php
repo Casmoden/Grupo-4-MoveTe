@@ -30,6 +30,8 @@
                             <h5>A nossa Instituição</h5>
                             <ul class="nav flex-column">
                                 <li class="nav-item mb-2"><a href="{{ route('aboutUs') }}" class="nav-link text-light p-0">Sobre nós</a></li>
+                                <li class="nav-item mb-2"><a href="{{ route('contacts') }}" class="nav-link text-light p-0">Contactos</a></li>
+                                <li class="nav-item mb-2"><a href="{{ route('news') }}" class="nav-link text-light p-0">Notícias</a></li>
                             </ul>
                         </div>
                         <div class="col-6 col-lg-3 mb-3">

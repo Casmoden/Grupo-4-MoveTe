@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\News;
 use Illuminate\Http\Request;
 
 class PageController extends Controller
@@ -37,8 +38,20 @@ class PageController extends Controller
     public function cookies(){
         return view("cookies");
     }
-    
+
     public function accessibilityPolicy(){
         return view("accessibilityPolicy");
+    }
+
+    public function news(){
+        $featuredNews = News::latest('created_at')->latest('id')->first();
+
+        $newsQuery = News::latest('created_at')->latest('id');
+        if ($featuredNews) {
+            $newsQuery->where('id', '!=', $featuredNews->id);
+        }
+
+        $news = $newsQuery->paginate(6);
+        return view("news", compact("featuredNews", "news"));
     }
 }

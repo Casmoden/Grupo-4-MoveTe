@@ -21,6 +21,8 @@ Route::get('/walkerCode', [PageController::class, 'walkerCode'])->name('walkerCo
 
 Route::get('/cookies', [PageController::class, 'cookies'])->name('cookies');
 
+Route::get('/news', [PageController::class, 'news'])->name('news');
+
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
