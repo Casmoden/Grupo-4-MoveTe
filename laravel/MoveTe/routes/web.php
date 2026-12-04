@@ -3,6 +3,7 @@
 use App\Http\Controllers\ChallengeController;
 use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\VolunteerController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'index'])->name('index');
@@ -24,6 +25,9 @@ Route::get('/walkerCode', [PageController::class, 'walkerCode'])->name('walkerCo
 Route::get('/cookies', [PageController::class, 'cookies'])->name('cookies');
 
 Route::get('/challenge', [ChallengeController::class, 'index'])->name('challenge.index');
+
+Route::get('/voluntariado', [PageController::class, 'volunteer'])->name('volunteer');
+Route::post('/voluntariado', [VolunteerController::class, 'store'])->name('volunteer.store');
 
 Auth::routes();
 

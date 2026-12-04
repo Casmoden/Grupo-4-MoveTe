@@ -47,4 +47,8 @@ class PageController extends Controller
         $challenge = Challenge::all();
         return view('challenge', compact('challenge'));
     }
+  
+    public function volunteer(){
+        return view("volunteer");
+    }
 }
