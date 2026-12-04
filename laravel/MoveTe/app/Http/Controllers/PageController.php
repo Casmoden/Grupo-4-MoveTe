@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
 class PageController extends Controller
@@ -37,7 +38,11 @@ class PageController extends Controller
     public function cookies(){
         return view("cookies");
     }
-    
+
+        public function partner(){
+        return view("partner");
+    }
+
     public function accessibilityPolicy(){
         return view("accessibilityPolicy");
     }
