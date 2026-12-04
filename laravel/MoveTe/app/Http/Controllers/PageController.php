@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Challenge;
 use Illuminate\Http\Request;
 
 class PageController extends Controller
@@ -37,8 +38,13 @@ class PageController extends Controller
     public function cookies(){
         return view("cookies");
     }
-    
+
     public function accessibilityPolicy(){
         return view("accessibilityPolicy");
+    }
+
+    public function challenge(){
+        $challenge = Challenge::all();
+        return view('challenge', compact('challenge'));
     }
 }
