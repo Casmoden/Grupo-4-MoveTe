@@ -54,3 +54,29 @@ body {
     border: 0;
     cursor: pointer;
 }
+
+.eventos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-left: 50px;
+    padding-right: 50px;
+    padding-bottom: 20px;
+}
+
+.evento-caixa {
+    flex: 1 1 250px;
+    padding: 10px;
+    color: white;
+    background-color: var(--primary);
+    border-radius: 6px;
+}
+
+.evento-caixa h2 {
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.evento-caixa p {
+    margin-bottom: 8px;
+}

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\ParticipationController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -24,6 +25,9 @@ Route::get('/walkerCode', [PageController::class, 'walkerCode'])->name('walkerCo
 Route::get('/cookies', [PageController::class, 'cookies'])->name('cookies');
 
 Route::get('/events', [EventController::class, 'index'])->name('events.index');
+Route::post('/participations', [ParticipationController::class, 'store'])
+    ->middleware('auth')
+    ->name('participations.store');
 
 Auth::routes();
 

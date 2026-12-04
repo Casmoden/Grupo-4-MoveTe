@@ -14,7 +14,7 @@ class EventController extends Controller
     {
         $events = Event::query()
             ->whereDate('date', '>=', now()->toDateString())
-            ->orderBy('title')
+            ->orderBy('date')
             ->get();
 
         return view('events', compact('events'));

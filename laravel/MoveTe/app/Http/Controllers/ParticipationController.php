@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Participation;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class ParticipationController extends Controller
 {
@@ -28,7 +29,25 @@ class ParticipationController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'event_id' => [
+                'required',
+                'integer',
+                Rule::exists('events', 'id')
+                    ->whereNull('deleted_at')
+                    ->where(fn ($query) => $query->whereDate('date', '>=', now()->toDateString())),
+            ],
+        ]);
+
+        Participation::create([
+            'user_id' => $request->user()->id,
+            'event_id' => $validated['event_id'],
+            'date' => now()->toDateString(),
+        ]);
+
+        return redirect()
+            ->route('events.index')
+            ->with('status', 'Inscrição realizada com sucesso.');
     }
 
     /**
