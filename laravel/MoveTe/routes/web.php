@@ -28,6 +28,8 @@ Route::get('/walkerCode', [PageController::class, 'walkerCode'])->name('walkerCo
 
 Route::get('/cookies', [PageController::class, 'cookies'])->name('cookies');
 
+Route::get('/news', [PageController::class, 'news'])->name('news');
+
 Route::get('/partner', [PartnerController::class, 'index'])->name('partner.index');
 
 Route::get('/sponsor', [SponsorController::class, 'index'])->name('sponsor.index');

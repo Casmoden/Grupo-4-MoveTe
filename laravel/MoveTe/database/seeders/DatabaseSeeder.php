@@ -406,7 +406,7 @@ class DatabaseSeeder extends Seeder
 
         News::create([
             'title' => 'Calendário oficial de eventos divulgado',
-            'image' => 'news/calendario-eventos.jpg',
+            'image' => 'news/calendario-eventos.webp',
             'description' => 'Consulta todas as datas, horários e locais confirmados para os próximos encontros e competições ao longo dos próximos meses.',
             'user_id' => 1,
         ]);
@@ -420,7 +420,7 @@ class DatabaseSeeder extends Seeder
 
         News::create([
             'title' => 'Comunicado importante sobre alterações de horário',
-            'image' => null,
+            'image' => 'img/news/alteracao-horario.jpg',
             'description' => 'Informamos todos os membros que, na próxima sexta-feira, o horário de funcionamento será ajustado devido à preparação do evento de fim de semana.',
             'user_id' => 1,
         ]);
@@ -441,21 +441,21 @@ class DatabaseSeeder extends Seeder
 
         News::create([
             'title' => 'Campanha solidária de recolha de bens este fim de semana',
-            'image' => 'news/campanha-solidaria.jpg',
+            'image' => 'news/campanha-solidaria.avif',
             'description' => 'Junta-te à nossa iniciativa solidária. Estaremos a recolher bens essenciais na entrada principal durante todo o sábado.',
             'user_id' => 1,
         ]);
 
         News::create([
             'title' => 'Workshop aberto à comunidade no próximo mês',
-            'image' => null,
+            'image' => 'news/workshop-comunidade.jpg',
             'description' => 'Estão abertas as pré-reservas para a sessão prática gratuita dedicada a iniciantes e entusiastas. As vagas são limitadas.',
             'user_id' => 1,
         ]);
 
         News::create([
             'title' => 'Balanço anual e objetivos para o próximo ano',
-            'image' => 'news/balanco-anual.jpg',
+            'image' => null,
             'description' => 'Partilhamos os principais marcos alcançados ao longo deste ano e apresentamos as metas estratégicas definidas para o futuro.',
             'user_id' => 1,
         ]);
