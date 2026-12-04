@@ -40,6 +40,10 @@ class PageController extends Controller
         return view("cookies");
     }
 
+    public function partner(){
+    return view("partner");
+    }
+
     public function accessibilityPolicy(){
         return view("accessibilityPolicy");
     }

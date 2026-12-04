@@ -16,7 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('user_id');
             $table->foreign('user_id')->references('id')->on('users');
             $table->text('description');
-            $table->string('image');
+            $table->string('email', 150);
             $table->softdeletes();
              $table->timestamps();
         });
