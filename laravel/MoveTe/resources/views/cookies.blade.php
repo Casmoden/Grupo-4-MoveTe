@@ -66,7 +66,7 @@
                     </h2>
                     <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
                         <div class="accordion-body">
-                            <p>Podes controlar e/f apagar os cookies sempre que quiseres.
+                            <p>Podes controlar e/ou apagar os cookies sempre que quiseres.
                                 A maioria dos navegadores de internet (como Google Chrome, Mozilla Firefox, Safari ou
                                 Microsoft Edge) permite-te recusar ou eliminar cookies através das respetivas definições de
                                 privacidade.</p>

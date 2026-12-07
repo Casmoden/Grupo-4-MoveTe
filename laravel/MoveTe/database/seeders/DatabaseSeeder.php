@@ -406,7 +406,7 @@ class DatabaseSeeder extends Seeder
 
         News::create([
             'title' => 'Calendário oficial de eventos divulgado',
-            'image' => 'news/calendario-eventos.jpg',
+            'image' => 'news/calendario-eventos.webp',
             'description' => 'Consulta todas as datas, horários e locais confirmados para os próximos encontros e competições ao longo dos próximos meses.',
             'user_id' => 1,
         ]);
@@ -420,7 +420,7 @@ class DatabaseSeeder extends Seeder
 
         News::create([
             'title' => 'Comunicado importante sobre alterações de horário',
-            'image' => null,
+            'image' => 'img/news/alteracao-horario.jpg',
             'description' => 'Informamos todos os membros que, na próxima sexta-feira, o horário de funcionamento será ajustado devido à preparação do evento de fim de semana.',
             'user_id' => 1,
         ]);
@@ -441,21 +441,21 @@ class DatabaseSeeder extends Seeder
 
         News::create([
             'title' => 'Campanha solidária de recolha de bens este fim de semana',
-            'image' => 'news/campanha-solidaria.jpg',
+            'image' => 'news/campanha-solidaria.avif',
             'description' => 'Junta-te à nossa iniciativa solidária. Estaremos a recolher bens essenciais na entrada principal durante todo o sábado.',
             'user_id' => 1,
         ]);
 
         News::create([
             'title' => 'Workshop aberto à comunidade no próximo mês',
-            'image' => null,
+            'image' => 'news/workshop-comunidade.jpg',
             'description' => 'Estão abertas as pré-reservas para a sessão prática gratuita dedicada a iniciantes e entusiastas. As vagas são limitadas.',
             'user_id' => 1,
         ]);
 
         News::create([
             'title' => 'Balanço anual e objetivos para o próximo ano',
-            'image' => 'news/balanco-anual.jpg',
+            'image' => null,
             'description' => 'Partilhamos os principais marcos alcançados ao longo deste ano e apresentamos as metas estratégicas definidas para o futuro.',
             'user_id' => 1,
         ]);
@@ -516,62 +516,72 @@ class DatabaseSeeder extends Seeder
 
         Partner::create([
             'user_id' => 1,
+            'email' => 'partner1@example.com',
             'description' => 'Loja especializada em equipamento desportivo e material para corrida.',
-            'image' => 'decathlon_partner.png',
+
         ]);
 
         Partner::create([
             'user_id' => 2,
+            'email' => 'partner2@example.com',
             'description' => 'Empresa responsável pelo fornecimento de água e bebidas para os participantes.',
-            'image' => 'luso_partner.png',
+
         ]);
 
         Partner::create([
             'user_id' => 3,
+            'email' => 'partner3@example.com',
             'description' => 'Clínica de medicina desportiva que presta apoio médico durante os eventos.',
-            'image' => 'clinica_partner.png',
+
         ]);
 
         Partner::create([
             'user_id' => 4,
+            'email' => 'partner4@example.com',
             'description' => 'Empresa especializada em cronometragem eletrónica de provas desportivas.',
-            'image' => 'timing_partner.png',
+
         ]);
 
         Partner::create([
             'user_id' => 5,
+            'email' => 'partner5@example.com',
             'description' => 'Ginásio parceiro que promove programas de treino para atletas e amadores.',
-            'image' => 'fitness_partner.png',
+
         ]);
 
         Partner::create([
             'user_id' => 6,
+            'email' => 'partner6@example.com',
             'description' => 'Fornecedor oficial de nutrição desportiva e suplementos alimentares.',
-            'image' => 'nutrition_partner.png',
+
         ]);
 
         Partner::create([
             'user_id' => 7,
+            'email' => 'partner7@example.com',
             'description' => 'Empresa de transportes que apoia a logística dos eventos e participantes.',
-            'image' => 'transport_partner.png',
+
         ]);
 
         Partner::create([
             'user_id' => 8,
+            'email' => 'partner8@example.com',
             'description' => 'Entidade local que colabora na organização e divulgação das atividades desportivas.',
-            'image' => 'municipio_partner.png',
+
         ]);
 
         Partner::create([
             'user_id' => 9,
+            'email' => 'partner9@example.com',
             'description' => 'Empresa especializada em fotografia e cobertura multimédia de eventos.',
-            'image' => 'media_partner.png',
+
         ]);
 
         Partner::create([
             'user_id' => 10,
+            'email' => 'partner10@example.com',
             'description' => 'Loja de calçado técnico e acessórios para corrida e caminhada.',
-            'image' => 'running_partner.png',
+
         ]);
 
         $this->command->info('A criar patrocinadores...');
@@ -579,61 +589,71 @@ class DatabaseSeeder extends Seeder
         Sponsor::create([
             'name' => 'Nike',
             'user_id' => 1,
-            'image' => 'nike.png',
+            'email' => 'sponsor1@example.com'
+
         ]);
 
         Sponsor::create([
             'name' => 'Adidas',
             'user_id' => 2,
-            'image' => 'adidas.png',
+            'email' => 'sponsor2@example.com'
+
         ]);
 
         Sponsor::create([
             'name' => 'Decathlon',
             'user_id' => 3,
-            'image' => 'decathlon.png',
+            'email' => 'sponsor3@example.com'
+
         ]);
 
         Sponsor::create([
             'name' => 'Sport Zone',
             'user_id' => 4,
-            'image' => 'sportzone.png',
+            'email' => 'sponsor4@example.com'
+
         ]);
 
         Sponsor::create([
             'name' => 'MEO',
             'user_id' => 5,
-            'image' => 'meo.png',
+            'email' => 'sponsor5@example.com'
+
         ]);
 
         Sponsor::create([
             'name' => 'Vodafone',
             'user_id' => 6,
-            'image' => 'vodafone.png',
+            'email' => 'sponsor6@example.com'
+
         ]);
 
         Sponsor::create([
             'name' => 'NOS',
             'user_id' => 7,
-            'image' => 'nos.png',
+            'email' => 'sponsor7@example.com'
+
         ]);
 
         Sponsor::create([
             'name' => 'Continente',
             'user_id' => 8,
-            'image' => 'continente.png',
+            'email' => 'sponsor8@example.com'
+
         ]);
 
         Sponsor::create([
             'name' => 'Delta Cafés',
             'user_id' => 9,
-            'image' => 'delta.png',
+            'email' => 'sponsor9@example.com'
+
         ]);
 
         Sponsor::create([
             'name' => 'Toyota',
             'user_id' => 10,
-            'image' => 'toyota.png',
+            'email' => 'sponsor10@example.com'
+
         ]);
 
         $this->command->info('A criar resultados de eventos...');

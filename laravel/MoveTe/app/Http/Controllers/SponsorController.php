@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Controller;
 use App\Models\Sponsor;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class SponsorController extends Controller
 {
@@ -12,7 +14,9 @@ class SponsorController extends Controller
      */
     public function index()
     {
-        //
+        $sponsors = Sponsor::take(4)->get();
+
+        return view('partner', compact('sponsors'));
     }
 
     /**
@@ -28,7 +32,18 @@ class SponsorController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email'
+        ]);
+
+        Sponsor::create([
+            'name' => $request->name,
+            'user_id' => Auth::id(),
+            'email' => $request->email
+        ]);
+
+        return back()->with('success', 'Pedido enviado com sucesso!');
     }
 
     /**
@@ -36,7 +51,7 @@ class SponsorController extends Controller
      */
     public function show(Sponsor $sponsor)
     {
-        //
+
     }
 
     /**
