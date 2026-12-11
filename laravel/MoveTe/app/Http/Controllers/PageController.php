@@ -49,6 +49,10 @@ class PageController extends Controller
         return view("accessibilityPolicy");
     }
 
+      public function termsConditions(){
+        return view("termsConditions");
+    }
+
     public function news(){
         $featuredNews = News::latest('created_at')->latest('id')->first();
 
@@ -59,17 +63,17 @@ class PageController extends Controller
 
         $news = $newsQuery->paginate(6);
         return view("news", compact("featuredNews", "news"));
-    }  
-      
+    }
+
     public function events(){
         return view("events");
-    }  
-    
+    }
+
     public function challenge(){
         $challenge = Challenge::all();
         return view('challenge', compact('challenge'));
     }
-  
+
     public function volunteer(){
         return view("volunteer");
     }
