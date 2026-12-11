@@ -42,13 +42,24 @@
 
         <div class="col-12 col-md-5 col-lg-3 me-lg-3" style="background-color: #0C3A16; border-radius: 20px; padding: 10px;">
             <h4 class="text-center" style="color: #FDC449;">Quer ser nosso Patrocinador</h4>
-            <form action="{{ route('sponsor.store') }}" method="POST">
+            <form action="{{ route('sponsor.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="text-center mb-3" style="color: white;">
                     <label for="nome" class="form-label">Nome:</label>
                     <input type="text" name="name" class="form-control w-50 mx-auto" id="nome">
+                    @error('name')
+                        <div class="text-danger">{{ $message }}</div>
+                    @enderror
                     <label for="exampleInputEmail2" class="form-label">Email:</label>
                     <input type="email" name="email" class="form-control w-50 mx-auto" id="exampleInputEmail2">
+                    @error('email')
+                        <div class="text-danger">{{ $message }}</div>
+                    @enderror
+                    <label for="image" class="form-label">Imagem:</label>
+                    <input type="file" name="image" class="form-control w-50 mx-auto" id="image">
+                    @error('image')
+                        <div class="text-danger">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="text-center">
