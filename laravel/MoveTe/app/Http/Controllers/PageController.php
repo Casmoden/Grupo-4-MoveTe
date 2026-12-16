@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\News;
 use App\Http\Controllers\Controller;
 use App\Models\Challenge;
+use App\Models\Event;
+use App\Models\News;
+use App\Models\Sponsor;
 use Illuminate\Http\Request;
 
 class PageController extends Controller
@@ -59,18 +61,35 @@ class PageController extends Controller
 
         $news = $newsQuery->paginate(6);
         return view("news", compact("featuredNews", "news"));
-    }  
-      
-    public function events(){
-        return view("events");
-    }  
-    
+    }
+
+
+
     public function challenge(){
         $challenge = Challenge::all();
         return view('challenge', compact('challenge'));
     }
-  
+
     public function volunteer(){
         return view("volunteer");
     }
+
+     public function admindashboard()
+    {
+        return view('admin.dashboard');
+    }
+
+    public function sponsors()
+    {
+        $sponsors = Sponsor::take(4)->get();
+
+        return view('partner', compact('sponsors'));
+    }
+    public function events()
+    {
+        $events = Event::orderBy('created_at', 'desc')->get();
+
+        return view('events', compact('events'));
+    }
+
 }
