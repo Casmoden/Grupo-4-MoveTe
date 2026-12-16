@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 
-#[Fillable(['user_id', 'name', 'email'])]
+#[Fillable(['user_id', 'name', 'email','image'])]
 class Sponsor extends Model
 {
     use HasFactory, SoftDeletes;
@@ -19,7 +19,12 @@ class Sponsor extends Model
         return $this->belongsTo(User::class);
     }
 
-        public function getPathToImageAttribute()
+    public function getPathToImageAttribute()
     {
+        if ($this->image) {
+            return asset('storage/sponsors_imgs/' . $this->image);
+        } else {
+            return asset('img/default.jpg');
+        }
     }
 }

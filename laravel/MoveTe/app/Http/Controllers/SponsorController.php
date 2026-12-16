@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\SponsorRequest;
 use App\Models\Sponsor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -30,18 +31,21 @@ class SponsorController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(SponsorRequest $request)
     {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email'
-        ]);
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $path = $image->storeAs('public/sponsors_imgs', $imageName);
+            $imageName = basename($path);
+        }
 
         Sponsor::create([
             'name' => $request->name,
             'user_id' => Auth::id(),
-            'email' => $request->email
+            'email' => $request->email,
+            'image' => $imageName ?? null,
         ]);
+
 
         return back()->with('success', 'Pedido enviado com sucesso!');
     }
@@ -65,7 +69,7 @@ class SponsorController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Sponsor $sponsor)
+    public function update(SponsorRequest $request, Sponsor $sponsor)
     {
         //
     }
