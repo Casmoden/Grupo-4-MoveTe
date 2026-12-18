@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('=users', function (Blueprint $table) {
+        Schema::table('users', function (Blueprint $table) {
             $table->string('photo')->nullable();
             $table->string('address')->nullable();
             $table->enum('role', ['admin', 'volunteer', 'user'])->default('user');
@@ -24,7 +24,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('=users', function (Blueprint $table) {
+        Schema::table('users', function (Blueprint $table) {
             $table->dropColumn(['photo', 'address', 'role']);
             $table->dropSoftDeletes();
         });

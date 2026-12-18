@@ -67,10 +67,6 @@ class PageController extends Controller
         return view("news", compact("featuredNews", "news"));
     }
 
-    public function events(){
-        return view("events");
-    }
-
     public function challenge(){
         $challenge = Challenge::all();
         return view('challenge', compact('challenge'));
