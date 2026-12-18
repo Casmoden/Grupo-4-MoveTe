@@ -49,7 +49,7 @@
                                         acessibilidade</a></li>
                                 <li><a class="dropdown-item" href="#">Politica de privacidade</a>
                                 </li>
-                                <li><a class="dropdown-item" href="#">Termos e Condições</a></li>
+                                <li><a class="dropdown-item" href="{{ route('termsConditions') }}">Termos e Condições</a></li>
                                 <li><a class="dropdown-item" href="{{ route('cookies') }}">Cookies</a></li>
                                 <li><a class="dropdown-item" href="{{ route('faq') }}">FAQ</a></li>
                             </ul>
