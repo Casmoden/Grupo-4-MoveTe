@@ -1,13 +1,14 @@
 <?php
 
+use App\Http\Controllers\ChallengeController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\ParticipationController;
 use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\SponsorController;
-use App\Http\Controllers\ParticipationController;
-use Illuminate\Support\Facades\Auth;
-use App\Http\Controllers\ChallengeController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\VolunteerController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'index'])->name('index');
@@ -34,15 +35,14 @@ Route::get('/news', [PageController::class, 'news'])->name('news');
 
 Route::get('/partner', [PartnerController::class, 'index'])->name('partner.index');
 
-Route::get('/sponsor', [SponsorController::class, 'index'])->name('sponsor.index');
+Route::get('/sponsor', [PageController::class, 'sponsors'])->name('sponsor.index');
 
 Route::post('/partner', [PartnerController::class, 'store']) ->middleware('auth') ->name('partners.store');
 
 Route::post('/sponsor', [SponsorController::class, 'store'])->middleware('auth')->name('sponsor.store');
 
-Route::get('/partner', [SponsorController::class, 'index']);
+Route::get('/events', [PageController::class, 'events'])->name('events.index');
 
-Route::get('/events', [EventController::class, 'index'])->name('events.index');
 Route::post('/participations', [ParticipationController::class, 'store'])
     ->middleware('auth')
     ->name('participations.store');
@@ -52,6 +52,19 @@ Route::get('/challenge', [ChallengeController::class, 'index'])->name('challenge
 Route::get('/voluntariado', [PageController::class, 'volunteer'])->name('volunteer');
 Route::post('/voluntariado', [VolunteerController::class, 'store'])->name('volunteer.store');
 
-Auth::routes();
+Route::group(['middleware' => ['auth', 'verified']], function () {
+    Route::get('password/change', [UserController::class,'showChangePassword'])->name('password.change');
+    Route::patch('password/change', [UserController::class, 'updatePassword'])->name('password.update');
+    Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
+        Route::get('/', [PageController::class, 'admindashboard'])->name('dashboard');
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+        Route::resource('users', UserController::class);
+        Route::delete('users/{user}/destroy_photo', [UserController::class, 'destroy_photo'])->name('users.destroyPhoto');
+        Route::get('/users/{user}/send_reactivate_mail', [UserController::class,'send_reactivate_email'])->name('users.sendActivationEmail');
+
+        Route::resource('events', EventController::class);
+        });
+
+
+});
+  Auth::routes(['verify' => true]);

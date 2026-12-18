@@ -20,16 +20,8 @@ class News extends Model
 
     public function getPathToImageAttribute()
     {
-        $image = ltrim($this->image, '/');
 
-        if (str_starts_with($image, 'img/')) {
-            return asset($image);
-        }
 
-        if (str_starts_with($image, 'news/')) {
-            return asset('img/' . $image);
-        }
-
-        return asset('storage/news_images/' . $image);
+        return asset('storage/news_images/' . $this->image);
     }
 }

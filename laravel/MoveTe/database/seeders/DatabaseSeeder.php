@@ -2,20 +2,21 @@
 
 namespace Database\Seeders;
 
-use App\Models\Event;
 use App\Models\Challenge;
-use App\Models\Recipe;
-use App\Models\News;
-use App\Models\Sponsorship;
-use App\Models\Partner;
-use App\Models\Sponsor;
-use App\Models\Participation;
-use App\Models\User;
-use App\Models\Result;
-use App\Models\Volunteer;
 use App\Models\Contact;
+use App\Models\Event;
+use App\Models\News;
+use App\Models\Participation;
+use App\Models\Partner;
+use App\Models\Recipe;
+use App\Models\Result;
+use App\Models\Sponsor;
+use App\Models\Sponsorship;
+use App\Models\User;
+use App\Models\Volunteer;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\File;
 
 class DatabaseSeeder extends Seeder
 {
@@ -33,6 +34,7 @@ class DatabaseSeeder extends Seeder
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
+            'email_verified_at' => now(),
         ]);
 
         User::factory()->create([
@@ -389,66 +391,72 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->command->info('A criar noticias...');
+        $source = public_path('img/news');
+        $destination=storage_path('app/public/news_images');
+        if (!file_exists($destination)) {
+            mkdir($destination, 0755, true);
+        }
+        File::copyDirectory($source, $destination);
 
         News::create([
             'title' => 'Abertura oficial das inscrições para a nova temporada',
-            'image' => 'news/inscricoes-temporada.jpg',
+            'image' => 'inscricoes-temporada.jpg',
             'description' => 'Já se encontram abertas as inscrições para todos os participantes interessados na nova época desportiva. Garante já o teu lugar através do nosso portal.',
             'user_id' => 1,
         ]);
 
         News::create([
             'title' => 'Parceria renovada com os patrocinadores principais',
-            'image' => 'news/parceria-patrocinadores.jpg',
+            'image' => 'parceria-patrocinadores.jpg',
             'description' => 'Temos o prazer de anunciar a renovação do acordo de patrocínio para este ano, reforçando o apoio às nossas atividades e eventos.',
             'user_id' => 1,
         ]);
 
         News::create([
             'title' => 'Calendário oficial de eventos divulgado',
-            'image' => 'news/calendario-eventos.webp',
+            'image' => 'calendario-eventos.webp',
             'description' => 'Consulta todas as datas, horários e locais confirmados para os próximos encontros e competições ao longo dos próximos meses.',
             'user_id' => 1,
         ]);
 
         News::create([
             'title' => 'Novas melhorias nas instalações concluídas',
-            'image' => 'news/melhorias-instalacoes.jpg',
+            'image' => 'melhorias-instalacoes.jpg',
             'description' => 'As obras de requalificação dos espaços de treino e acolhimento ao público estão concluídas, oferecendo melhores condições a todos os visitantes.',
             'user_id' => 1,
         ]);
 
         News::create([
             'title' => 'Comunicado importante sobre alterações de horário',
-            'image' => 'img/news/alteracao-horario.jpg',
+            'image' => 'alteracao-horario.jpg',
             'description' => 'Informamos todos os membros que, na próxima sexta-feira, o horário de funcionamento será ajustado devido à preparação do evento de fim de semana.',
             'user_id' => 1,
         ]);
 
         News::create([
             'title' => 'Resumo e melhores momentos do torneio anual',
-            'image' => 'news/resumo-torneio.jpg',
+            'image' => 'resumo-torneio.jpg',
             'description' => 'Revê os momentos mais marcantes da edição deste ano, que contou com recorde de assistência e grande espírito competitivo.',
             'user_id' => 1,
         ]);
 
         News::create([
             'title' => 'Lançamento da nova plataforma digital e área de membro',
-            'image' => 'news/plataforma-digital.jpg',
+            'image' => 'plataforma-digital.jpg',
             'description' => 'A partir de hoje já podes gerir o teu perfil, acompanhar novidades em tempo real e aceder a conteúdos exclusivos na nossa nova área reservada.',
             'user_id' => 1,
         ]);
 
         News::create([
             'title' => 'Campanha solidária de recolha de bens este fim de semana',
-            'image' => 'news/campanha-solidaria.avif',
+            'image' => 'campanha-solidaria.avif',
             'description' => 'Junta-te à nossa iniciativa solidária. Estaremos a recolher bens essenciais na entrada principal durante todo o sábado.',
             'user_id' => 1,
         ]);
 
         News::create([
             'title' => 'Workshop aberto à comunidade no próximo mês',
-            'image' => 'news/workshop-comunidade.jpg',
+            'image' => 'workshop-comunidade.jpg',
             'description' => 'Estão abertas as pré-reservas para a sessão prática gratuita dedicada a iniciantes e entusiastas. As vagas são limitadas.',
             'user_id' => 1,
         ]);
@@ -585,74 +593,89 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->command->info('A criar patrocinadores...');
-
+        $source = public_path('img/sponsors');
+        $destination=storage_path('app/public/sponsors_images');
+        if (!file_exists($destination)) {
+            mkdir($destination, 0755, true);
+        }
+        File::copyDirectory($source, $destination);
         Sponsor::create([
             'name' => 'Nike',
             'user_id' => 1,
-            'email' => 'sponsor1@example.com'
+            'email' => 'sponsor1@example.com',
+            'image' => 'nike.jpg'
 
         ]);
 
         Sponsor::create([
             'name' => 'Adidas',
             'user_id' => 2,
-            'email' => 'sponsor2@example.com'
+            'email' => 'sponsor2@example.com',
+            'image' => 'adidas.jpg'
 
         ]);
 
         Sponsor::create([
             'name' => 'Decathlon',
             'user_id' => 3,
-            'email' => 'sponsor3@example.com'
+            'email' => 'sponsor3@example.com',
+            'image' => 'decathlon.jpg'
 
         ]);
 
         Sponsor::create([
             'name' => 'Sport Zone',
             'user_id' => 4,
-            'email' => 'sponsor4@example.com'
+            'email' => 'sponsor4@example.com',
+            'image' => 'sport_zone.jpg'
 
         ]);
 
         Sponsor::create([
             'name' => 'MEO',
             'user_id' => 5,
-            'email' => 'sponsor5@example.com'
+            'email' => 'sponsor5@example.com',
+            'image' => 'meo.jpg'
 
         ]);
 
         Sponsor::create([
             'name' => 'Vodafone',
             'user_id' => 6,
-            'email' => 'sponsor6@example.com'
+            'email' => 'sponsor6@example.com',
+            'image' => 'vodafone.jpg'
 
         ]);
 
         Sponsor::create([
             'name' => 'NOS',
             'user_id' => 7,
-            'email' => 'sponsor7@example.com'
+            'email' => 'sponsor7@example.com',
+            'image' => 'nos.jpg'
 
         ]);
 
         Sponsor::create([
             'name' => 'Continente',
             'user_id' => 8,
-            'email' => 'sponsor8@example.com'
+            'email' => 'sponsor8@example.com',
+            'image' => 'continente.jpg'
 
         ]);
 
         Sponsor::create([
             'name' => 'Delta Cafés',
             'user_id' => 9,
-            'email' => 'sponsor9@example.com'
+            'email' => 'sponsor9@example.com',
+            'image' => 'delta_cafes.jpg'
 
         ]);
 
         Sponsor::create([
             'name' => 'Toyota',
             'user_id' => 10,
-            'email' => 'sponsor10@example.com'
+            'email' => 'sponsor10@example.com',
+            'image' => 'toyota.jpg'
 
         ]);
 
