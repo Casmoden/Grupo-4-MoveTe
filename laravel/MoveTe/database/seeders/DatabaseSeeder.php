@@ -593,74 +593,89 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->command->info('A criar patrocinadores...');
-
+        $source = public_path('img/sponsors');
+        $destination=storage_path('app/public/sponsors_images');
+        if (!file_exists($destination)) {
+            mkdir($destination, 0755, true);
+        }
+        File::copyDirectory($source, $destination);
         Sponsor::create([
             'name' => 'Nike',
             'user_id' => 1,
-            'email' => 'sponsor1@example.com'
+            'email' => 'sponsor1@example.com',
+            'image' => 'nike.jpg'
 
         ]);
 
         Sponsor::create([
             'name' => 'Adidas',
             'user_id' => 2,
-            'email' => 'sponsor2@example.com'
+            'email' => 'sponsor2@example.com',
+            'image' => 'adidas.jpg'
 
         ]);
 
         Sponsor::create([
             'name' => 'Decathlon',
             'user_id' => 3,
-            'email' => 'sponsor3@example.com'
+            'email' => 'sponsor3@example.com',
+            'image' => 'decathlon.jpg'
 
         ]);
 
         Sponsor::create([
             'name' => 'Sport Zone',
             'user_id' => 4,
-            'email' => 'sponsor4@example.com'
+            'email' => 'sponsor4@example.com',
+            'image' => 'sport_zone.jpg'
 
         ]);
 
         Sponsor::create([
             'name' => 'MEO',
             'user_id' => 5,
-            'email' => 'sponsor5@example.com'
+            'email' => 'sponsor5@example.com',
+            'image' => 'meo.jpg'
 
         ]);
 
         Sponsor::create([
             'name' => 'Vodafone',
             'user_id' => 6,
-            'email' => 'sponsor6@example.com'
+            'email' => 'sponsor6@example.com',
+            'image' => 'vodafone.jpg'
 
         ]);
 
         Sponsor::create([
             'name' => 'NOS',
             'user_id' => 7,
-            'email' => 'sponsor7@example.com'
+            'email' => 'sponsor7@example.com',
+            'image' => 'nos.jpg'
 
         ]);
 
         Sponsor::create([
             'name' => 'Continente',
             'user_id' => 8,
-            'email' => 'sponsor8@example.com'
+            'email' => 'sponsor8@example.com',
+            'image' => 'continente.jpg'
 
         ]);
 
         Sponsor::create([
             'name' => 'Delta Cafés',
             'user_id' => 9,
-            'email' => 'sponsor9@example.com'
+            'email' => 'sponsor9@example.com',
+            'image' => 'delta_cafes.jpg'
 
         ]);
 
         Sponsor::create([
             'name' => 'Toyota',
             'user_id' => 10,
-            'email' => 'sponsor10@example.com'
+            'email' => 'sponsor10@example.com',
+            'image' => 'toyota.jpg'
 
         ]);
 

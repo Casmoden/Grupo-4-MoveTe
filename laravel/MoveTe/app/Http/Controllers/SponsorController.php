@@ -35,7 +35,7 @@ class SponsorController extends Controller
     {
         if ($request->hasFile('image')) {
             $image = $request->file('image');
-            $path = $image->storeAs('public/sponsors_imgs', $imageName);
+            $path = $image->storeAs('public/sponsors_images', $imageName);
             $imageName = basename($path);
         }
 

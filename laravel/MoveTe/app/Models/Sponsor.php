@@ -22,7 +22,7 @@ class Sponsor extends Model
     public function getPathToImageAttribute()
     {
         if ($this->image) {
-            return asset('storage/sponsors_imgs/' . $this->image);
+            return asset('storage/sponsors_images/' . $this->image);
         } else {
             return asset('img/default.jpg');
         }
