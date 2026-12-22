@@ -11,7 +11,7 @@
 @section('content')
     <section class="news-page" aria-label="Notícias">
         <div class="news-intro">
-            <img class="news-banner" src="{{ asset('img/news/banner_news.webp') }}" alt="">
+            <img class="news-banner" src="{{ asset('img/news/banner_news.webp') }}" alt="banner de notícias" />
             <div class="container intro-inner">
                 <div class="intro-panel">
                     <h1 class="news-title">Notícias MoveTe</h1>

@@ -1,0 +1,52 @@
+:root {
+    --forest: #092a10;
+    --ink: #171b17;
+    --paper: #fff;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+
+.intro {
+    background: var(--forest);
+    color: var(--paper);
+    text-align: center;
+    padding: 42px 24px;
+    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 23px;
+}
+.intro h1 { font-size: clamp(20px, 2vw, 26px); line-height: 1.35; font-weight: 500; margin: 0; }
+.intro p { max-width: 950px; margin: 0; font-size: 16px; line-height: 1.5; }
+.intro .lead { max-width: 1000px; font-size: clamp(18px, 1.6vw, 21px); }
+
+.trail-content { display: grid; grid-template-columns: 62.5% 37.5%; }
+.trail-image { min-height: 600px; position: relative; }
+.trail-image img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 28% center; }
+.guidelines {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    padding: 44px clamp(28px, 5vw, 76px);
+    font: 16px/1.45
+}
+.guidelines p { margin: 0; }
+.guidelines strong { font-weight: 700; }
+
+@media (max-width: 900px) {
+    .guidelines { padding: 30px; }
+}
+
+@media (max-width: 700px) {
+    .intro { min-height: 0; padding: 26px 20px; gap: 18px; }
+    .intro h1 { font-size: 20px; }
+    .intro .lead { font-size: 18px; }
+    .intro p, .guidelines { font-size: 15px; }
+    .trail-content { grid-template-columns: 1fr; }
+    .trail-image { min-height: 0; aspect-ratio: 1.45; }
+    .guidelines { padding: 28px 22px; gap: 18px; text-align: center; }
+}
