@@ -12,12 +12,12 @@
     <section class="hero-section">
         <img src="{{ asset('img/challenge/banner.png') }}" class="banner position-absolute" alt="banner">
         <div class="text-banner position-relative">
-                <h2 class="hero-title mb-3">
-                    Bem-vindo ao teu novo caminho para o bem-estar!
-                </h2>
-                <p class="hero-subtitle mb-0">
-                    Dicas e apoio para quem está a começar a caminhar ou correr, ao teu ritmo.
-                </p>
+            <h2 class="hero-title mb-3">
+                Bem-vindo ao teu novo caminho para o bem-estar!
+            </h2>
+            <p class="hero-subtitle mb-0">
+                Dicas e apoio para quem está a começar a caminhar ou correr, ao teu ritmo.
+            </p>
         </div>
     </section>
 
@@ -106,24 +106,29 @@
             </div>
         </div>
     </section>
-   <section class="my-3">
-    <div class="container">
-        <h3 class="text-center mb-4">Se tiver interesse, temos outros Desafios</h3>
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-2 g-4">
-            @foreach ($challenge as $challenges)
-                <div class="col">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h4 class="card-title">{{ $challenges->name }}</h4>
-                            <p class="card-text mb-0"><strong>Dificuldade:</strong> {{ $challenges->difficulty }}</p>
-                            <p class="card-text mb-0"><strong>Duração:</strong> {{ $challenges->duration }} dias</p>
-                            <p class="card-text mb-0"><strong>Descrição:</strong> {{ $challenges->description }}</p>
-                            <p class="card-text mb-0"><strong>O que fazer:</strong> {{ $challenges->todo }}</p>
+    <section class="my-3">
+        <div class="container">
+            <h3 class="text-center mb-4">Se tiver interesse, temos outros Desafios</h3>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-2 g-4">
+                @foreach ($challenge as $challenges)
+                    <div class="col">
+                        <div @class([
+                            'card h-100',
+                            'bg-success text-white' => $challenges->difficulty === 'Fácil',
+                            'bg-warning text-dark' => $challenges->difficulty === 'Médio',
+                            'bg-danger text-white' => $challenges->difficulty === 'Difícil',
+                        ])>
+                            <div class="card-body">
+                                <h4 class="card-title">{{ $challenges->name }}</h4>
+                                <p class="card-text mb-0"><strong>Dificuldade:</strong> {{ $challenges->difficulty }}</p>
+                                <p class="card-text mb-0"><strong>Duração:</strong> {{ $challenges->duration }} dias</p>
+                                <p class="card-text mb-0"><strong>Descrição:</strong> {{ $challenges->description }}</p>
+                                <p class="card-text mb-0"><strong>O que fazer:</strong> {{ $challenges->todo }}</p>
+                            </div>
                         </div>
                     </div>
-                </div>
-            @endforeach
+                @endforeach
+            </div>
         </div>
-    </div>
-</section>
-    @endsection
+    </section>
+@endsection

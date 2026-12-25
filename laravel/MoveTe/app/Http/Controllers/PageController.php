@@ -67,15 +67,6 @@ class PageController extends Controller
         return view("news", compact("featuredNews", "news"));
     }
 
-    public function events(){
-        return view("events");
-    }
-
-    public function challenge(){
-        $challenge = Challenge::all();
-        return view('challenge', compact('challenge'));
-    }
-
     public function volunteer(){
         return view("volunteer");
     }
@@ -96,6 +87,13 @@ class PageController extends Controller
         $events = Event::orderBy('created_at', 'desc')->get();
 
         return view('events', compact('events'));
+    }
+
+    public function challenge()
+    {
+        $challenge = Challenge::orderBy('created_at', 'desc')->get();
+
+        return view('challenge', compact('challenge'));
     }
 
 }

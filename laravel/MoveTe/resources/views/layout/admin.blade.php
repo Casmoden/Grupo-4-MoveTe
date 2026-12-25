@@ -22,7 +22,7 @@
 
     <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
         <!-- Navbar Brand-->
-        <a class="navbar-brand ps-3" href="{{ route('admin.dashboard') }}"><img src="{{ asset('img/logo.png') }}"
+        <a class="navbar-brand ps-3" href="{{ route('admin.dashboard') }}"><img src="{{ asset('img/LogotipoFooter.png') }}"
                 alt="" class="img-logo"></a>
         <!-- Sidebar Toggle-->
         <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i
@@ -89,6 +89,21 @@
                                         <a class="nav-link" href="{{ route('admin.events.index') }}">Listagem</a>
                                         <a class="nav-link" href="{{ route('admin.events.create') }}">Adicionar
                                             Eventos</a>
+                                    </nav>
+                                </div>
+
+                                <a class="nav-link collapsed" href="#" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseChallenges" aria-expanded="false" aria-controls="collapseChallenges">
+                                    <div class="sb-nav-link-icon"><i class="fas fa-running"></i></div>
+                                    Desafios
+                                    <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                                </a>
+                                <div class="collapse" id="collapseChallenges" aria-labelledby="headingOne"
+                                    data-bs-parent="#sidenavAccordion">
+                                    <nav class="sb-sidenav-menu-nested nav">
+                                        <a class="nav-link" href="{{ route('admin.challenge.index') }}">Listagem</a>
+                                        <a class="nav-link" href="{{ route('admin.challenge.create') }}">Adicionar
+                                            Desafio</a>
                                     </nav>
                                 </div>
 

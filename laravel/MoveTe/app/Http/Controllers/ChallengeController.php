@@ -1,19 +1,25 @@
 <?php
-
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ChallengeRequest;
 use App\Models\Challenge;
-use Illuminate\Http\Request;
 
 class ChallengeController extends Controller
 {
     /**
-     * Display a list
+     * Display a listing of the resource.
      */
     public function index()
     {
-        $challenge = Challenge::all();
-        return view('challenge', compact('challenge'));
+        $challenges = Challenge::all();
+        return view('admin.challenge.index', compact('challenges'));
+        /*
+        return view('admin.challenge.index', ['challenges'=>$challenges,'xpto'=>$xpto]);
+        return view('admin.challenge.index')->withChallenges($challenges)->withXpto($xpto);
+        return view('admin.challenge.index')->with('challenges', $challenges)
+                                             ->with('xpto', $xpto);
+        */
+
     }
 
     /**
@@ -21,15 +27,24 @@ class ChallengeController extends Controller
      */
     public function create()
     {
-        //
+        $challenge = new Challenge();
+        return view('admin.challenge.create', compact('challenge'));
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(ChallengeRequest $request)
     {
-        //
+        //Challenge::create($fields);
+        //Challenge::create(['name' => $fields['name']]);
+        $fields   = $request->validated();
+        $challenge = new Challenge();
+        $challenge->fill($fields);
+        $challenge->save();
+
+        return redirect()->route('admin.challenge.index')
+            ->with('success', 'Desafio criado com sucesso!');
     }
 
     /**
@@ -37,7 +52,8 @@ class ChallengeController extends Controller
      */
     public function show(Challenge $challenge)
     {
-        //
+        return view('admin.challenge.show', compact("challenge"));
+
     }
 
     /**
@@ -45,15 +61,23 @@ class ChallengeController extends Controller
      */
     public function edit(Challenge $challenge)
     {
-        //
+        return view('admin.challenge.edit', compact('challenge'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Challenge $challenge)
+    public function update(ChallengeRequest $request, Challenge $challenge)
     {
-        //
+        $fields = $request->validated();
+
+        /*$challenge->update($fields);
+        $challenge->update(['name' => $fields['name']]);*/
+
+        $challenge->fill($fields);
+        $challenge->save();
+        return redirect()->route('admin.challenge.index')
+            ->with('success', 'Desafio atualizado com sucesso');
     }
 
     /**
@@ -61,6 +85,8 @@ class ChallengeController extends Controller
      */
     public function destroy(Challenge $challenge)
     {
-        //
+        $challenge->delete();
+        return redirect()->route('admin.challenge.index')
+            ->with('success', 'Desafio eliminado com sucesso');
     }
 }
