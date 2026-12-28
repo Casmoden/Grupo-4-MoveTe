@@ -44,7 +44,7 @@
                                     <i class="fas fa-pen fa-xs"></i>
                                 </a>
 
-                                <form method="POST" action="{{route('admin.events.destroy',$event)}}" class="d-inline" onsubmit="return confirm('Tem a certeza que deseja eliminar este registo?')">
+                                <form method="POST" action="{{route('admin.events.destroy',$event)}}" class="d-inline" onsubmit="return confirm('Tem a certeza que deseja eliminar este evento?')">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-sm btn-danger btn-p">

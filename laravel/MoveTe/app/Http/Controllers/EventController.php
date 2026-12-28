@@ -44,7 +44,7 @@ class EventController extends Controller
         $event->save();
 
         return redirect()->route('admin.events.index')
-            ->with('success', 'Categoria criada com sucesso!');
+            ->with('success', 'Evento criado com sucesso!');
     }
 
     /**
@@ -77,7 +77,7 @@ class EventController extends Controller
         $event->fill($fields);
         $event->save();
         return redirect()->route('admin.events.index')
-            ->with('success', 'Categoria atualizada com sucesso');
+            ->with('success', 'Evento atualizado com sucesso');
     }
 
     /**

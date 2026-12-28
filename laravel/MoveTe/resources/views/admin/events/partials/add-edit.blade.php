@@ -27,8 +27,12 @@
 
 <div class="mb-3">
     <label for="inputHour" class="form-label">Hora</label>
+    @php
+        $hour = old('hour', $event->hour);
+        $hour = $hour ? substr((string) $hour, 0, 5) : null;
+    @endphp
     <input type="time" class="form-control" name="hour" id="inputHour"
-            value="{{old('hour', $event->hour)}}" required>
+            value="{{ $hour }}" required>
     @error('hour')
         <div class="text-danger">{{$message}}</div>
     @enderror

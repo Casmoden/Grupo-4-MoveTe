@@ -3,8 +3,8 @@
 use App\Http\Controllers\ChallengeController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\PageController;
-use App\Http\Controllers\ParticipationController;
 use App\Http\Controllers\PartnerController;
+use App\Http\Controllers\ParticipationController;
 use App\Http\Controllers\SponsorController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\VolunteerController;
@@ -43,7 +43,7 @@ Route::post('/sponsor', [SponsorController::class, 'store'])->middleware('auth')
 
 Route::get('/events', [PageController::class, 'events'])->name('events.index');
 
-Route::post('/participations', [ParticipationController::class, 'store'])
+Route::post('/participations', [ParticipationController::class, 'storeForAuthenticatedUser'])
     ->middleware('auth')
     ->name('participations.store');
 
@@ -63,6 +63,7 @@ Route::group(['middleware' => ['auth', 'verified']], function () {
         Route::get('/users/{user}/send_reactivate_mail', [UserController::class,'send_reactivate_email'])->name('users.sendActivationEmail');
 
         Route::resource('events', EventController::class);
+        Route::resource('participations', ParticipationController::class);
         });
 
 
